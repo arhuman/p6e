@@ -31,8 +31,8 @@ jobs:
       # same audit developers and CI run, so there is one definition of "good".
       - name: Audit
         run: |
-          go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.12.2
-          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
           make audit
       - name: Test (race)
         run: make race

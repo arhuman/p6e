@@ -31,8 +31,8 @@ COVER_MIN ?= 85
 
 # Pinned tool versions. These must equal the versions the CI lint job installs,
 # or the two disagree about what passes.
-GOLANGCI_VERSION    ?= v2.12.2
-GOVULNCHECK_VERSION ?= v1.1.4
+GOLANGCI_VERSION    ?= v2.16.0
+GOVULNCHECK_VERSION ?= v1.11.0
 
 # Version metadata stamped into the binary, so a running daemon can say which
 # build it is. BUILD_DATE is the committer date, not wall-clock time, which
@@ -48,7 +48,7 @@ LDFLAGS := -s -w \
 # ==================================================================================== #
 # PHONY DECLARATIONS (in alphabetical order)
 # ==================================================================================== #
-.PHONY: audit bench build ci clean confirm cover down fulltest help image local logs preflight race release test tidy tools up
+.PHONY: audit bench build ci clean confirm cover down fulltest help image local logs preflight race release test tidy tools tools-update up
 
 # ==================================================================================== #
 # STANDARD TARGETS (in alphabetical order)
@@ -187,6 +187,10 @@ tools:
 	@go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_VERSION)
 	@go install golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION)
 	@echo "Tools installed in $(shell go env GOBIN || go env GOPATH)/bin"
+
+## tools-update: bump pinned tool versions to their latest release (CHECK=1 only reports)
+tools-update:
+	@./scripts/tools-update.sh
 
 ## up: start the production stack in detached mode (gated by preflight)
 up: preflight
